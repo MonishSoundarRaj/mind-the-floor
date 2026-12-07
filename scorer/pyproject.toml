@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floorcheck"
+version = "0.2.0"
+description = "Score temporal video grounding with its content-free floor: official mIoU next to floor-normalised, length-free (cIoU) and length-calibrated scores, plus blind floors and floor-aware GEBD scoring."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Monish Soundar Raj"}]
+dependencies = ["numpy>=1.23"]
+
+[project.optional-dependencies]
+# Optional: the text kNN floor uses scikit-learn's TF-IDF when installed and an equivalent NumPy version otherwise.
+sklearn = ["scikit-learn>=1.2"]
+test = ["pytest"]
+
+[project.scripts]
+floorcheck = "floorcheck.__main__:main"
+
+[tool.setuptools]
+packages = ["floorcheck"]
+
+[project.urls]
+Homepage = "https://github.com/MonishSoundarRaj/mind-the-floor"
+Repository = "https://github.com/MonishSoundarRaj/mind-the-floor"
+Dataset = "https://huggingface.co/datasets/MonishSoundarRaj1/mind-the-floor-predictions"

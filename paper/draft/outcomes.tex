@@ -1,0 +1,168 @@
+% [Claude draft] PRE-WRITTEN RESULT TEXT, written and committed on 2026-12-05, before any ActivityNet or QVHighlights
+% output was scored (8 of 20 ActivityNet runs had finished; none had been scored). Every outcome the pre-registration
+% (paper/PREREGISTRATION_v2.md, "Fixed framing") distinguishes has its own text here, and the version printed is
+% chosen by the pass/fail flags that make_numbers.py writes into numbers.tex from results/prereg_v2.json. Numbers are
+% macros from the same file. Until a benchmark is scored, its flags are false and the text shows a red [pending] mark.
+% The author may rewrite the wording later, but the choice of version follows the flags, not the result.
+%
+% Outcomes on ActivityNet (confirmatory):
+%   A  H1, H2, H3 pass                -> fixed framing 1
+%   B  H1, H3 pass, H2 fails          -> not covered by a fixed framing: state only what passed (H2 underpowered, amendment log)
+%   C  H1 passes, H3 fails (H2 any)   -> fixed framing 2
+%   D  H1 fails                       -> fixed framing 3
+% QVHighlights (falsification): dose-response passes or fails.
+% Places outside these macros that would also change under C or D: the title shortlist (paper/OUTLINE.md), the
+% teaser caption (main.tex), and the label-convention section opening (sec_labels.tex). Check them on scoring.
+
+\newcommand{\pf}[1]{\csname if#1\endcsname passes\else fails\fi}
+
+% ---------------------------------------------------------------- abstract: replaces the three label-convention sentences
+\newcommand{\AbsLabels}{%
+\ifAnetDone
+  \ifAnetHone
+    \ifAnetHthree
+The length convention of the labels also decides which models rank first. Scored against two label sets for the same
+videos, the original and the TimeLens re-annotation, ten open video LLMs from five families run under one protocol
+are ranked differently (Kendall's $\tau_b$ = \AnetTauMiou\ on ActivityNet Captions, \ChaTauMiou\ on Charades-STA).
+      \ifAnetHtwo
+A pre-registered test, confirmatory on ActivityNet and replicated on Charades, attributes the difference to predicted
+length: scoring only where a model looks restores agreement ($\tau_b$ = \AnetTauCiou\ and \ChaTauCiou), and on
+Charades, shrinking the original labels to the re-annotated length, with nothing else changed, reproduces the
+reordering.
+      \else
+A pre-registered test, confirmatory on ActivityNet and replicated on Charades, finds that scoring only where a model
+looks restores agreement ($\tau_b$ = \AnetTauCiou\ and \ChaTauCiou), although on ActivityNet a model's predicted length
+alone does not significantly predict how far it moves; on Charades, shrinking the original labels to the re-annotated
+length, with nothing else changed, reproduces the reordering.
+      \fi
+    \else
+The labels also decide which models rank first. Scored against two label sets for the same videos, the original and
+the TimeLens re-annotation, ten open video LLMs from five families run under one protocol are ranked differently
+(Kendall's $\tau_b$ = \AnetTauMiou\ on ActivityNet Captions, \ChaTauMiou\ on Charades-STA). On ActivityNet, the
+pre-registered confirmatory benchmark, removing predicted length does not restore agreement ($\tau_b$ = \AnetTauCiou):
+the re-annotation reorders models, the reordering is not a length artifact, and this supports TimeLens's correction.
+On Charades, length accounts for most of the difference ($\tau_b$ \ChaTauMiou\ to \ChaTauCiou), and shrinking the
+original labels to the re-annotated length, with nothing else changed, reproduces the reordering there.
+    \fi
+  \else
+On one benchmark, the length convention of the labels also decides which models rank first. Scored against two label
+sets for the same videos, the original and the TimeLens re-annotation, ten open video LLMs from five families run
+under one protocol largely agree on ActivityNet Captions, the pre-registered confirmatory benchmark ($\tau_b$ =
+\AnetTauMiou, \AnetFlips\ robust flips), so the published reordering there is partly a protocol artifact. On
+Charades-STA they are ranked differently ($\tau_b$ = \ChaTauMiou); there, removing predicted length restores agreement
+(\ChaTauCiou), and shrinking the original labels to the re-annotated length reproduces the reordering.
+  \fi
+\else
+The length convention of the labels also decides which models rank first. Scored against two label sets for the same
+videos, the original and the TimeLens re-annotation, ten open video LLMs from five families run under one protocol
+are ranked almost independently. A pre-registered test attributes the difference to predicted length: removing it
+restores agreement, and shrinking the original labels to the re-annotated length, with nothing else changed,
+reproduces the reordering. \pend{ActivityNet (confirmatory)}
+\fi}
+
+% ---------------------------------------------------------------- abstract: QVHighlights, after the length-factor sentence
+\newcommand{\AbsQvh}{%
+\ifQvhDone
+  \ifDosePass
+On QVHighlights, whose re-annotation barely changes moment length, the label sets agree ($\tau_b$ = \QvhTauMiou), as
+the explanation predicts.
+  \else
+On QVHighlights, whose re-annotation barely changes moment length, the label sets agree less than the explanation
+predicts ($\tau_b$ = \QvhTauMiou), which counts against it.
+  \fi
+\else
+\pend{QVHighlights}
+\fi}
+
+% ---------------------------------------------------------------- introduction: follows "The pre-registered tests pass on Charades."
+\newcommand{\IntroAnet}{%
+\ifAnetDone
+  \ifAnetHone
+    \ifAnetHthree
+      \ifAnetHtwo
+They also pass on ActivityNet Captions, the confirmatory benchmark, where the re-annotation shortens the median moment
+from \AnetMedO\,s to \AnetMedC\,s: \AnetFlips\ pairs of models flip robustly, and the length-free score raises $\tau_b$
+from \AnetTauMiou\ to \AnetTauCiou.
+      \else
+On ActivityNet Captions, the confirmatory benchmark, where the re-annotation shortens the median moment from
+\AnetMedO\,s to \AnetMedC\,s, the reordering (\AnetFlips\ robust flips) and the recovery under the length-free score
+($\tau_b$ \AnetTauMiou\ to \AnetTauCiou) both hold; the per-model length test does not reach significance, which the
+simulation in our pre-registration had flagged as underpowered at ten models.
+      \fi
+    \else
+On ActivityNet Captions, the confirmatory benchmark, models reorder too (\AnetFlips\ robust flips), but the length-free
+score does not restore agreement ($\tau_b$ \AnetTauMiou\ to \AnetTauCiou): there the re-annotation changes where moments
+are, not only how long they last, which supports TimeLens's correction.
+    \fi
+  \else
+On ActivityNet Captions, the confirmatory benchmark, they do not: under one protocol the two label sets largely agree
+($\tau_b$ = \AnetTauMiou, \AnetFlips\ robust flips), so the reordering reported there is partly a protocol artifact, and
+a replication on Charades cannot change that.
+  \fi
+\else
+\pend{ActivityNet (confirmatory)}
+\fi}
+
+% ---------------------------------------------------------------- results: after the Charades paragraph in sec_labels.tex
+\newcommand{\AnetResults}{%
+\paragraph{Pre-registered tests on ActivityNet Captions (confirmatory).}
+\ifAnetDone
+The re-annotation shortens the median moment from \AnetMedO\,s to \AnetMedC\,s and the mean share of the video from
+\AnetShareO\% to \AnetShareC\%, a larger change than on Charades (\ChaMedO\,s to \ChaMedC\,s; \ChaShareO\% to
+\ChaShareC\%). \AnetModels\ models are included (excluded for run failure: \AnetExcluded). \AnetFlips\ pairs of models
+flip robustly between the label sets, \AnetFlipsClean\ of them without a TimeLens-trained model (H1 \pf{AnetHone}).
+Spearman $\rho$ between a model's predicted share under O and how far it moves is \AnetRho\ (permutation
+$p$ = \AnetRhoP; H2 \pf{AnetHtwo}). Kendall's $\tau_b$ between the O and C rankings is \AnetTauMiou\ under mIoU and
+\AnetTauCiou\ under cIoU, a change of \AnetDTau\ with \AnetFewerDiscordant\ fewer discordant pairs (video-bootstrap
+lower bound \AnetDTauLB, \AnetDTauLBTwo\ when models are resampled too; split-half reliability of cIoU \AnetSplitO\ and
+\AnetSplitC; H3 \pf{AnetHthree}). Without VideoChat-R1, $\tau_b$ is \AnetDropTauMiou\ under mIoU and \AnetDropTauCiou\
+under cIoU, and the three tests \ifAnetDropAll all pass\else do not all pass\fi. Without the two TimeLens-trained
+models: \AnetNoTLFlips\ robust flips, $\tau_b$ \AnetNoTLTauMiou\ under mIoU and \AnetNoTLTauCiou\ under cIoU.
+  \ifAnetHone
+    \ifAnetHthree
+      \ifAnetHtwo
+By the framing fixed in the pre-registration: \emph{benchmark rankings follow the label set's length convention; a
+length-free score largely removes the disagreement between original and re-annotated labels.}
+      \else
+H2 fails, so the framing the pre-registration fixed for all three passing does not apply. We state only what passed:
+the label sets reorder models, and a length-free score restores agreement. That each model's predicted length explains
+its move is not established on ActivityNet; the simulation in the pre-registration's amendment log had found H2
+underpowered at ten models, and we did not tune it.
+      \fi
+    \else
+By the framing fixed in the pre-registration: \emph{re-annotation reorders models, and the reordering is not a length
+artifact; the cleaned labels carry real timing information.} This supports TimeLens's correction. The Charades results
+are a replication and do not override it.
+    \fi
+  \else
+By the framing fixed in the pre-registration: \emph{under one protocol, original and re-annotated labels largely agree;
+the published flips are partly a protocol artifact.} The Charades results are a replication and cannot rescue a failed
+ActivityNet test.
+  \fi
+Exploratory, as on Charades: one length factor per model, fitted on held-out videos, gives $\tau_b$ = \AnetTauRecal\
+under mIoU; shrinking every original moment around its centre to the re-annotated median length (a factor of
+\AnetShrinkFactor) gives $\tau_b$ = \AnetShrinkTauTL\ with the TimeLens ranking and \AnetShrinkTauO\ with the original
+one, and matching the mean share instead (a factor of \AnetShrinkShareFactor) gives \AnetShrinkShareTauTL.
+\else
+\pend{ActivityNet (confirmatory)}
+\fi}
+
+\newcommand{\QvhResults}{%
+\paragraph{QVHighlights (pre-registered falsification check).}
+\ifQvhDone
+Here the re-annotation barely changes the convention: the mean share of the video goes from \QvhShareO\% to
+\QvhShareC\% (median moment \QvhMedO\,s to \QvhMedC\,s). If length drives the reordering, the two label sets should
+agree: $\tau_b$ under mIoU at least 0.3 higher than on ActivityNet, little gain from the length-free score, and few
+flips. $\tau_b$ is \QvhTauMiou\ under mIoU (\DoseDiff\ relative to ActivityNet) and \QvhTauCiou\ under cIoU, with
+\QvhFlips\ robust flips.
+  \ifDosePass
+The prediction holds.
+  \else
+The prediction fails, which counts against the length explanation.
+  \fi
+  \ifAnetHone\else
+(With ActivityNet's label sets already agreeing, this comparison says little.)
+  \fi
+\else
+\pend{QVHighlights}
+\fi}

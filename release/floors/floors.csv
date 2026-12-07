@@ -1,0 +1,18 @@
+benchmark,group,metric,floor,floor_fitted_on_train,published_at_or_below_floor,published_in_table,best_published,best_finetuned_on_benchmark,floor_share_of_best_pct,source_table_arxiv
+ActivityNet Captions (val_2),grounding,mIoU,34.6,False,11,12,38.8,True,89.2,2411.10332
+Charades-STA (test),grounding,mIoU,30.5,True,4,11,41.4,True,73.7,2411.10332
+NExT-GQA (test),grounding,mIoU,21.3,True,8,9,21.7,False,98.2,2410.03290
+ReXTime (val),grounding,mIoU,37.3,False,14,14,36.3,False,102.8,2406.19392
+E.T. Bench TVG,grounding,F1,30.7,True,17,21,43.9,False,69.9,2409.18111
+TVGBench,grounding,R@0.5,13.9,True,1,6,29.4,False,47.3,2503.13377
+YouCook2 localisation (val),grounding,F1,25.5,True,6,6,22.4,False,113.8,2410.05643
+VUE-TR,grounding,IoU AUC,17.2,False,2,5,39.6,False,43.4,2504.15681
+V-STaR (chain 1),grounding,m_tIoU,19.3,False,10,13,24.5,False,78.8,2503.11495
+Charades-CD (test-ood),control,R@0.5,15.2,True,0,5,64.3,False,23.6,2611.30320
+QVHighlights (val),control,HIT@1,11.1,True,0,9,70.7,False,15.7,2411.10332
+TACoS (test),control,mIoU,9.2,True,,,,False,,
+YouCook2 steps (val),control,mIoU,8.5,True,,,,False,,
+Ego4D-NLQ (E.T. Bench EPM),control,F1,1.1,False,6,21,10.2,False,10.8,2409.18111
+VUE-TR-V2 (test),control,IoU AUC,10.5,False,0,4,49.6,False,21.1,2511.19529
+MomentSeeker,control,R@1 IoU 0.3,2.6,False,0,18,29.6,False,8.8,2502.12558
+ExtremeWhenBench (hour-long),control,mIoU,0.27,False,1,7,11.5,False,2.3,2606.12300

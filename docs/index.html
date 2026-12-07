@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Scholar indexing (Highwire tags). On release day: date, and the PDF URL (arXiv, HAL or docs/paper.pdf). -->
+<meta name="citation_title" content="Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?">
+<meta name="citation_author" content="Soundar Raj, Monish">
+<meta name="citation_publication_date" content="2026/12/08">
+<title>Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?</title>
+<meta name="description" content="Content-free floors for 23 temporal video benchmarks, a pre-registered test of how label length conventions decide model rankings, and floorcheck, a tool that reports both.">
+<style>
+  :root {
+    --ink: #1f1f1d; --muted: #5f5f5a; --faint: #e6e6e1; --surface: #ffffff; --panel: #f6f6f3;
+    --orange: #c4501f; --blue: #1f63b8; --link: #1f63b8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #ececea; --muted: #a9a9a3; --faint: #34342f; --surface: #161615; --panel: #1f1f1d;
+            --orange: #f08a5d; --blue: #6aa5ec; --link: #8ab8f0; }
+    .teaser img { background: #ffffff; border-radius: 6px; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--surface); color: var(--ink);
+         font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 900px; margin: 0 auto; padding: 56px 24px 80px; }
+  header { text-align: center; margin-bottom: 36px; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; letter-spacing: -0.02em; }
+  .subtitle { font-size: 22px; line-height: 1.35; margin: 0 0 18px; color: var(--muted); font-weight: 400; }
+  .author { margin: 0 0 22px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .links a { display: inline-block; padding: 8px 16px; border: 1px solid var(--faint); border-radius: 999px;
+             color: var(--ink); text-decoration: none; font-size: 15px; background: var(--panel); }
+  .links a:hover, .links a:focus-visible { border-color: var(--ink); }
+  .teaser { width: min(1240px, calc(100vw - 32px)); margin: 8px 0; position: relative; left: 50%; transform: translateX(-50%); }
+  .teaser img { width: 100%; height: auto; display: block; }
+  .teaser figcaption { font-size: 14px; color: var(--muted); margin: 8px auto 0; max-width: 852px; }
+  h2 { font-size: 26px; margin: 48px 0 12px; letter-spacing: -0.01em; }
+  p { margin: 0 0 14px; }
+  .tldr { font-size: 19px; border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; margin: 28px 0; }
+  .findings { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 8px; }
+  .card { background: var(--panel); border: 1px solid var(--faint); border-radius: 10px; padding: 16px 18px; }
+  .card h3 { font-size: 17px; margin: 0 0 6px; }
+  .card p { font-size: 15px; margin: 0; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .todo { color: var(--orange); font-weight: 600; }
+  .share { margin: 0 0 18px; } .share img { width: 100%; max-width: 560px; display: block; margin: 0 auto; }
+  .share figcaption { font-size: 14px; color: var(--muted); text-align: center; margin-top: 6px; }
+  .table-wrap { overflow-x: auto; border: 1px solid var(--faint); border-radius: 10px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+  caption { caption-side: bottom; text-align: left; font-size: 13.5px; color: var(--muted); padding: 10px 14px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--faint); vertical-align: top; }
+  th { font-weight: 600; background: var(--panel); }
+  td.floor { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+  tr.section td { font-style: italic; color: var(--muted); background: var(--panel); }
+  pre { background: var(--panel); border: 1px solid var(--faint); border-radius: 10px; padding: 14px 16px;
+        overflow-x: auto; font-size: 14px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  a { color: var(--link); }
+  footer { margin-top: 56px; font-size: 14px; color: var(--muted); border-top: 1px solid var(--faint); padding-top: 16px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mind the Floor</h1>
+    <p class="subtitle">How Much of a Temporal Video Benchmark Needs No Video?</p>
+    <p class="author">Monish Soundar Raj</p>
+    <nav class="links" aria-label="Paper resources">
+      <a href="https://github.com/MonishSoundarRaj/mind-the-floor">Code</a>
+      <a href="https://huggingface.co/datasets/MonishSoundarRaj1/mind-the-floor-predictions">Predictions (Hugging Face)</a>
+      <a href="https://pypi.org/project/floorcheck/">floorcheck on PyPI</a>
+      <a href="#prereg">Pre-registration</a>
+    </nav>
+  </header>
+
+  <figure class="teaser">
+    <img src="teaser.png" alt="Three panels. (a) On ActivityNet Captions val_2, predicting the whole video scores 34.6 mIoU, above 11 of the 12 video LLMs in a published comparison table; the twelfth is fine-tuned on ActivityNet. (b, c) On 300 Charades-STA and 300 ActivityNet Captions questions, three open and three frontier video models with frames in order and shuffled in time, against the whole-video guess: on ActivityNet every model sits close to the guess.">
+    <figcaption>(a) A predictor that never reads a frame. (b, c) Models use the video, and on ActivityNet Captions they barely clear the guess.</figcaption>
+  </figure>
+
+  <p class="tldr">Temporal video benchmarks are meant to reward models that watch the video. To a large degree they reward
+  two statistics of the annotations instead: how long annotated moments last, and how evenly event boundaries are
+  spaced. We measure how much, show that the length convention of the labels decides which models rank first, and
+  release a tool that reports both next to every score.</p>
+
+  <h2>Findings</h2>
+  <div class="findings">
+    <section class="card">
+      <h3>Floors without video</h3>
+      <p>On the median grounding benchmark, a predictor that never reads a frame earns <span class="num">79%</span> of
+      the best published score. Returning the whole video scores <span class="num">34.6</span> mIoU on ActivityNet
+      Captions, above 11 of the 12 video LLMs in a standard comparison table. Nine evenly spaced boundaries score <span class="num">0.737</span>
+      F1 on Kinetics-GEBD, within 0.008 of the newest unsupervised method.</p>
+    </section>
+    <section class="card">
+      <h3>In our own runs, too</h3>
+      <p>In our own runs on ActivityNet Captions, three of eight open video LLMs score below predicting the whole video.
+      On 300 questions, two frontier models clear it by only <span class="num">3 to 4</span> points, although shuffling
+      their frames shows they use the video, and a video-native model that leads every model on Charades-STA does not
+      clear it at all.</p>
+    </section>
+    <section class="card">
+      <h3>Labels reorder models (pre-registered)</h3>
+      <p>Scored against the original and the TimeLens labels for the same videos, open video LLMs rank partly differently
+      (Kendall's &tau;<sub>b</sub> <span class="num">0.50</span> on ActivityNet Captions, <span class="num">0.16</span> on
+      Charades-STA). On ActivityNet, the confirmatory benchmark, removing predicted length barely helps (0.57): the
+      re-annotation moved and replaced moments, which supports TimeLens's correction. On Charades-STA, length accounts for
+      most of the difference (0.16 to 0.82).</p>
+    </section>
+    <section class="card">
+      <h3>The protocol carries part of the gain</h3>
+      <p>Run under one neutral harness, Time-R1 and VideoChat-R1 gain <span class="num">2 to 8</span> mIoU over their
+      base model on Charades-STA and ActivityNet; run under their own protocols, <span class="num">12 to 17</span>.
+      Compare a model with its base under the same protocol.</p>
+    </section>
+  </div>
+
+  <h2>Check your benchmark</h2>
+  <pre><code>pip install floorcheck
+floorcheck grounding --help     # floors, blind-solvable split, headroom
+floorcheck boundaries --help    # boundary floors and a human reference
+floorcheck score --help         # floor-normalised and length-calibrated mIoU</code></pre>
+  <p>The per-query predictions of every model in the paper, under both label sets, are on Hugging Face
+  (<a href="https://huggingface.co/datasets/MonishSoundarRaj1/mind-the-floor-predictions">MonishSoundarRaj1/mind-the-floor-predictions</a>), so new methods can be compared without re-running ten models.</p>
+
+  <h2>Content-free floors</h2>
+  <figure class="share">
+    <img src="floor_share.png" alt="Bar chart: the no-video floor as a share of the best published score per benchmark. YouCook2 114%, ReXTime 103%, NExT-GQA 98%, ActivityNet 89%, V-STaR 79%, Charades-STA 74%, E.T. Bench TVG 70%, TVGBench 47%, VUE-TR 43%; low-floor controls Charades-CD 24%, QVHighlights 16%, Ego4D-NLQ 11%, ExtremeWhenBench 2%.">
+    <figcaption>How much of each benchmark needs no video: the floor as a share of the best published score in the same table.</figcaption>
+  </figure>
+  <div class="table-wrap">
+    <table>
+      <caption>Floors read no frame and are fitted on training data (T) or untuned. Published numbers come from other
+      papers' tables (one source paper per row; the count is over every model in that table), so these are cross-paper
+      comparisons; the paper has our same-protocol runs. * fine-tuned on the benchmark.</caption>
+      <thead><tr><th scope="col">Benchmark</th><th scope="col">Metric</th><th scope="col">Floor (no video)</th><th scope="col">Published at or below</th><th scope="col">Best published</th></tr></thead>
+      <tbody>
+        <tr><td>ActivityNet Captions (val_2)</td><td>mIoU</td><td class="floor">34.6</td><td>11 of 12</td><td>NumPro-FT* 38.8</td></tr>
+        <tr><td>Charades-STA (test)</td><td>mIoU</td><td class="floor">30.5 (T)</td><td>4 of 11</td><td>NumPro-FT* 41.4</td></tr>
+        <tr><td>NExT-GQA (test)</td><td>mIoU</td><td class="floor">21.3 (T)</td><td>8 of 9</td><td>SeViLA 21.7</td></tr>
+        <tr><td>ReXTime (val)</td><td>mIoU</td><td class="floor">37.3</td><td>14 of 14</td><td>GPT-4o 36.3</td></tr>
+        <tr><td>E.T. Bench TVG</td><td>F1</td><td class="floor">30.7 (T)</td><td>17 of 21</td><td>Gemini-1.5-Flash 43.9</td></tr>
+        <tr><td>TVGBench</td><td>R@0.3/0.5/0.7</td><td class="floor">28.6/13.9/5.6 (T)</td><td>1 of 6</td><td>Time-R1 41.8/29.4/16.4</td></tr>
+        <tr><td>YouCook2 (val), localisation</td><td>F1</td><td class="floor">25.5 (T)</td><td>6 of 6</td><td>TRACE 22.4</td></tr>
+        <tr><td>VUE-TR</td><td>IoU AUC</td><td class="floor">17.2</td><td>2 of 5</td><td>Vidi-1.5 39.6</td></tr>
+        <tr><td>V-STaR (chain 1)</td><td>m_tIoU</td><td class="floor">19.3</td><td>10 of 13</td><td>Gemini-2-Flash 24.5</td></tr>
+        <tr class="section"><td colspan="5">Controls with low floors</td></tr>
+        <tr><td>Charades-CD (test-ood)</td><td>R@0.5</td><td class="floor">15.2 (T)</td><td>0 of 2</td><td>TimeZero 64.3</td></tr>
+        <tr><td>QVHighlights (val)</td><td>HIT@1</td><td class="floor">11.1 (T)</td><td>0 of 9</td><td>GPT-4o + NumPro 70.7</td></tr>
+        <tr><td>TACoS (test) / YouCook2 steps (val)</td><td>mIoU</td><td class="floor">9.2 / 8.5 (T)</td><td>&mdash;</td><td>&mdash;</td></tr>
+        <tr><td>Ego4D-NLQ (E.T. Bench EPM)</td><td>F1</td><td class="floor">1.1</td><td>6 of 21</td><td>E.T. Chat 10.2</td></tr>
+        <tr><td>ExtremeWhenBench (hour-long)</td><td>mIoU</td><td class="floor">0.27</td><td>1 of 7</td><td>Gemini-3.5-flash 11.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="prereg">Pre-registered</h2>
+  <p>The label-convention test (hypotheses, thresholds, exclusion rules and the framing for each outcome) was
+  locked, hashed and timestamped on the Bitcoin blockchain with OpenTimestamps before any ActivityNet or QVHighlights output was scored.
+  The plan, its dated addendum and the proofs are in the repository:</p>
+  <pre><code>shasum -a 256 paper/PREREGISTRATION_v2.md   # compare with paper/PREREGISTRATION_v2.sha256
+ots verify paper/PREREGISTRATION_v2.md.ots</code></pre>
+
+  <h2>Citation</h2>
+  <pre><code>@misc{soundarraj2026mindthefloor,
+  title  = {Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?},
+  author = {Soundar Raj, Monish},
+  year   = {2026},
+  note   = {arXiv preprint}
+}</code></pre>
+
+  <footer>Code: MIT. Predictions and scores: CC BY 4.0. Videos and labels are not redistributed and keep their own
+  licences; see the dataset card.</footer>
+</main>
+</body>
+</html>

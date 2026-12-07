@@ -1,0 +1,10 @@
+# Analyses, figures and floorcheck (CPU only). The model runs have their own setup in gpu_kit/ (setup.sh, README.md).
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+pyarrow>=16
+matplotlib>=3.9
+scikit-learn>=1.5
+Pillow>=10
+floorcheck>=0.2
+# boto3>=1.35   # only for the exploratory frontier-model control on Amazon Bedrock (exploratory_frontier.py)

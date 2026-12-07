@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code, the predictions or floorcheck, please cite the paper."
+title: "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?"
+authors:
+  - family-names: "Soundar Raj"
+    given-names: "Monish"
+license: MIT
+repository-code: "https://github.com/MonishSoundarRaj/mind-the-floor"
+preferred-citation:
+  type: generic
+  title: "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?"
+  authors:
+    - family-names: "Soundar Raj"
+      given-names: "Monish"
+  notes: "arXiv preprint"
+  year: 2026
