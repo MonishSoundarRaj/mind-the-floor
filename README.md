@@ -2,7 +2,7 @@
 
 Monish Soundar Raj
 
-**Paper** (arXiv, link once it is announced) | **[Project page](https://monishsoundarraj.github.io/mind-the-floor/)** |
+**[Paper (arXiv:2612.11940)](https://arxiv.org/abs/2612.11940)** | **[Project page](https://monishsoundarraj.github.io/mind-the-floor/)** |
 **[Predictions on Hugging Face](https://huggingface.co/datasets/MonishSoundarRaj1/mind-the-floor-predictions)** | **[Leaderboard and in-browser scorer](https://huggingface.co/spaces/MonishSoundarRaj1/mind-the-floor)** |
 **[floorcheck on PyPI](https://pypi.org/project/floorcheck/)**
 
@@ -103,9 +103,15 @@ dataset card). If you use the code, the predictions or floorcheck, please cite:
 
 ```bibtex
 @misc{soundarraj2026mindthefloor,
-  title  = {Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?},
-  author = {Soundar Raj, Monish},
-  year   = {2026},
-  note   = {arXiv preprint}
+  title         = {Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?},
+  author        = {Soundar Raj, Monish},
+  year          = {2026},
+  eprint        = {2612.11940},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2612.11940},
+  url           = {https://arxiv.org/abs/2612.11940}
 }
 ```
+
+The entry generated from the DOI lists the author as "Raj, Monish Soundar"; the surname is "Soundar Raj", as above.
