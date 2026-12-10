@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- Google Scholar indexing (Highwire tags). On release day: date, and the PDF URL (arXiv, HAL or docs/paper.pdf). -->
+<!-- Google Scholar indexing (Highwire tags) -->
 <meta name="citation_title" content="Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?">
 <meta name="citation_author" content="Soundar Raj, Monish">
-<meta name="citation_publication_date" content="2026/12/08">
+<meta name="citation_publication_date" content="2026/12/07">
+<meta name="citation_arxiv_id" content="2612.11940">
+<meta name="citation_doi" content="10.48550/arXiv.2612.11940">
+<meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.11940">
 <title>Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?</title>
 <meta name="description" content="Content-free floors for 23 temporal video benchmarks, a pre-registered test of how label length conventions decide model rankings, and floorcheck, a tool that reports both.">
 <style>
@@ -52,6 +55,10 @@
   th { font-weight: 600; background: var(--panel); }
   td.floor { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   tr.section td { font-style: italic; color: var(--muted); background: var(--panel); }
+  .cite { position: relative; }
+  .copy { position: absolute; top: 10px; right: 10px; font: inherit; font-size: 13px; color: var(--ink);
+          background: var(--surface); border: 1px solid var(--faint); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
+  .copy:hover { border-color: var(--muted); }
   pre { background: var(--panel); border: 1px solid var(--faint); border-radius: 10px; padding: 14px 16px;
         overflow-x: auto; font-size: 14px; line-height: 1.5; }
   code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
@@ -66,6 +73,7 @@
     <p class="subtitle">How Much of a Temporal Video Benchmark Needs No Video?</p>
     <p class="author">Monish Soundar Raj</p>
     <nav class="links" aria-label="Paper resources">
+      <a href="https://arxiv.org/abs/2612.11940">Paper (arXiv)</a>
       <a href="https://github.com/MonishSoundarRaj/mind-the-floor">Code</a>
       <a href="https://huggingface.co/datasets/MonishSoundarRaj1/mind-the-floor-predictions">Predictions (Hugging Face)</a>
       <a href="https://pypi.org/project/floorcheck/">floorcheck on PyPI</a>
@@ -162,12 +170,26 @@ floorcheck score --help         # floor-normalised and length-calibrated mIoU</c
 ots verify paper/PREREGISTRATION_v2.md.ots</code></pre>
 
   <h2>Citation</h2>
-  <pre><code>@misc{soundarraj2026mindthefloor,
-  title  = {Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?},
-  author = {Soundar Raj, Monish},
-  year   = {2026},
-  note   = {arXiv preprint}
+  <div class="cite">
+  <button type="button" class="copy" aria-label="Copy BibTeX">Copy</button>
+  <pre><code id="bibtex">@misc{soundarraj2026mindthefloor,
+  title         = {Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?},
+  author        = {Soundar Raj, Monish},
+  year          = {2026},
+  eprint        = {2612.11940},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  doi           = {10.48550/arXiv.2612.11940},
+  url           = {https://arxiv.org/abs/2612.11940}
 }</code></pre>
+  </div>
+  <script>
+  document.querySelector(".copy").addEventListener("click", e => {
+    navigator.clipboard.writeText(document.getElementById("bibtex").textContent).then(() => {
+      e.target.textContent = "Copied"; setTimeout(() => { e.target.textContent = "Copy"; }, 1500);
+    });
+  });
+  </script>
 
   <footer>Code: MIT. Predictions and scores: CC BY 4.0. Videos and labels are not redistributed and keep their own
   licences; see the dataset card.</footer>

@@ -6,11 +6,15 @@ authors:
     given-names: "Monish"
 license: MIT
 repository-code: "https://github.com/MonishSoundarRaj/mind-the-floor"
+url: "https://monishsoundarraj.github.io/mind-the-floor/"
 preferred-citation:
-  type: generic
+  type: article
   title: "Mind the Floor: How Much of a Temporal Video Benchmark Needs No Video?"
   authors:
     - family-names: "Soundar Raj"
       given-names: "Monish"
-  notes: "arXiv preprint"
+  journal: "arXiv preprint arXiv:2612.11940"
   year: 2026
+  month: 12
+  doi: "10.48550/arXiv.2612.11940"
+  url: "https://arxiv.org/abs/2612.11940"
